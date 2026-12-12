@@ -1,0 +1,27 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      MODEL_TYPE: ${MODEL_TYPE:-baseline}
+      DATABASE_PATH: /app/data/banglaguard.db
+      FRONTEND_ORIGIN: http://localhost:5173
+      MAX_UPLOAD_MB: 8
+    ports: ["8000:8000"]
+    volumes:
+      - backend_data:/app/data
+      - ./backend/app/artifacts:/app/app/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_URL: http://localhost:8000
+    ports: ["5173:5173"]
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  backend_data:

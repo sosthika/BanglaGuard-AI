@@ -1,0 +1,56 @@
+{
+  "dataset": "cleaned_news.csv",
+  "total_records": 3454,
+  "train_records": 2590,
+  "test_records": 864,
+  "class_distribution": {
+    "real": 1993,
+    "fake": 1461
+  },
+  "accuracy": 0.9618055555555556,
+  "macro_f1": 0.9605013250730419,
+  "macro_precision": 0.9658701351078847,
+  "macro_recall": 0.9566338155763582,
+  "classification_report": {
+    "fake": {
+      "precision": 0.9853801169590644,
+      "recall": 0.9232876712328767,
+      "f1-score": 0.9533239038189534,
+      "support": 365.0
+    },
+    "real": {
+      "precision": 0.946360153256705,
+      "recall": 0.9899799599198397,
+      "f1-score": 0.9676787463271302,
+      "support": 499.0
+    },
+    "accuracy": 0.9618055555555556,
+    "macro avg": {
+      "precision": 0.9658701351078847,
+      "recall": 0.9566338155763582,
+      "f1-score": 0.9605013250730419,
+      "support": 864.0
+    },
+    "weighted avg": {
+      "precision": 0.9628442814411508,
+      "recall": 0.9618055555555556,
+      "f1-score": 0.9616144899434675,
+      "support": 864.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      337,
+      28
+    ],
+    [
+      5,
+      494
+    ]
+  ],
+  "labels_order": [
+    "fake",
+    "real"
+  ],
+  "warning": "Preliminary random-split evaluation only. Dataset source and length bias may inflate results. Not a verified real-world fact-checking system."
+}

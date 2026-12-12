@@ -1,0 +1,1 @@
+The demo_news.csv file is synthetic and only tests the training pipeline. It is not fact-checked and must not be used for final model-performance claims. Replace it with a documented, licensed and reviewed dataset.
