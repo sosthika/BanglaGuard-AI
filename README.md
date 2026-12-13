@@ -31,3 +31,9 @@ The baseline model uses TF-IDF for text vectorization and Logistic Regression fo
 External testing also showed that a real-news example could receive a Fake-like prediction. This demonstrates the need for independent verification and further evaluation.
 
 See [MODEL_EVALUATION_REPORT.md](MODEL_EVALUATION_REPORT.md) for detailed results and limitations.
+
+## Final Project Report
+
+The complete academic project report is available below:
+
+[Download BanglaGuard AI Final Project Report](docs/BanglaGuard_AI_Final_Project_Report.docx)
