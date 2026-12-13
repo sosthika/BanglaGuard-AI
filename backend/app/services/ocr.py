@@ -1,13 +1,20 @@
-from functools import lru_cache
-from PIL import Image
-import io
 
-@lru_cache(maxsize=1)
-def reader():
-    import easyocr
-    return easyocr.Reader(["bn","en"], gpu=False)
+import io
+import pytesseract
+from PIL import Image, ImageOps
+
 
 def extract_text(content: bytes) -> str:
-    import numpy as np
-    image = Image.open(io.BytesIO(content)).convert("RGB")
-    return "\n".join(reader().readtext(np.array(image), detail=0, paragraph=True)).strip()
+    with Image.open(io.BytesIO(content)) as source:
+        image = ImageOps.exif_transpose(source)
+        image.thumbnail((1600, 1600))
+        image = image.convert("RGB")
+
+        config = "--oem 1 --psm 6"
+        text = pytesseract.image_to_string(
+            image,
+            lang="ben+eng",
+            config=config
+        )
+
+    return text.strip()
