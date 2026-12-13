@@ -37,3 +37,12 @@ See [MODEL_EVALUATION_REPORT.md](MODEL_EVALUATION_REPORT.md) for detailed result
 The complete academic project report is available below:
 
 [Download BanglaGuard AI Final Project Report](docs/BanglaGuard_AI_Final_Project_Report.docx)
+Live Demo section:
+**Frontend Website:**  
+https://banglaguard-frontend.onrender.com
+
+**Backend API:**  
+https://banglaguard-backend.onrender.com
+
+**Backend Health Check:**  
+https://banglaguard-backend.onrender.com/health
